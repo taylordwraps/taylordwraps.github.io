@@ -1,0 +1,53 @@
+<!-- readme-standard: 2026-11-02 -->
+<div align="center">
+
+<img src="assets/banner.svg" width="100%" alt="Taylor'd Wraps on GitHub Pages: an arch of thirteen stones in the shop's magenta lights from both sides inward until its keystone is reached.">
+
+# Taylor'd Wraps: the front door
+
+*The shop's GitHub Pages site: who the shop is, a check-in for the crew, and a van to paint for fun.*
+
+![Status](https://img.shields.io/badge/Status-ready_to_publish-ec4899?style=flat-square)
+[![Licence](https://img.shields.io/badge/Licence-MIT_%2B_CC_BY--SA-9d174d?style=flat-square)](./LICENSE)
+[![Live](https://img.shields.io/badge/Live-taylordwraps.github.io-a855f7?style=flat-square)](https://taylordwraps.github.io/)
+[![The shop](https://img.shields.io/badge/The_shop-taylordwraps.com-be185d?style=flat-square)](https://taylordwraps.com)
+![For](https://img.shields.io/badge/For-the_crew_and_the_shop's_customers-64748b?style=flat-square)
+
+<img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** Taylor'd Wraps › `taylordwraps.github.io` · public · `main` is the working branch
+
+</div>
+
+## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
+
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** The shop's front door on GitHub, served at [taylordwraps.github.io](https://taylordwraps.github.io/): three pages of plain HTML, CSS and a little JavaScript.
+2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** The crew (what to read first, how to ask for access) and the shop's customers (a wrap colour to play with).
+3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Open [the employees' check-in](https://taylordwraps.github.io/employees/), or [try a wrap colour](https://taylordwraps.github.io/wrap/).
+
+Everything about a real job (quotes, the store, getting in touch) stays at the shop's own site, [taylordwraps.com](https://taylordwraps.com).
+
+## <img src="assets/icons/door-open.svg" width="24" height="24" alt=""> The pages
+
+| Page | What it holds |
+| --- | --- |
+| [`/`](https://taylordwraps.github.io/) | Who the shop is, how to reach it (through taylordwraps.com), and the way to the reading room, the procedures and the welcome deck |
+| [`/employees/`](https://taylordwraps.github.io/employees/) | The check-in: five things to read in order, the procedures with their PDFs, and how to ask for access. No sign-in, no forms |
+| [`/wrap/`](https://taylordwraps.github.io/wrap/) | Try a wrap colour: twelve colours or your own, five finishes (gloss, satin, matte, metallic, colour-shift), on a drawn van. A link keeps the look in the address |
+| `404.html` | A friendly wrong turn, with the way back |
+
+## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
+
+- **No build step.** Every file is served as it is. Edit, commit, push to `main`; GitHub Pages publishes from the root of `main`.
+- **One stylesheet,** [`site.css`](./site.css), with the reading room's colours (magenta `ec4899`, grape `a855f7`, teal `2dd4bf`) and a dark mode that follows the visitor's device.
+- **Icons are [Lucide](https://lucide.dev) (ISC),** written into each page as inline SVG, so nothing is fetched to draw them.
+- **The wrap page** is [`wrap/wrap.js`](./wrap/wrap.js): vanilla JavaScript that recolours one SVG drawing. The colour names are plain words, not any film maker's product names.
+- **Look before you push:** `python3 -m http.server` in this folder, then open `http://localhost:8000/`. Check a phone width, the dark theme, and reduced motion.
+
+## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
+
+No sign-in, no forms, no cookies, no analytics, no local storage. The wrap page keeps a chosen look only in the address (`#c=ec4899&f=gloss`), so a link carries it and nothing is sent anywhere. The one outside request is the Anton heading font from Google Fonts. No prices, no quotes, no testimonials and no staff names are written here: those are the shop's to say.
+
+## <img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""> Suggest a change
+
+Noticed something? Open an [issue](../../issues) or a pull request against `main`; the lab reads them and a person with the role merges (with a merge commit, never a squash). Not on GitHub? Reach the shop through [taylordwraps.com](https://taylordwraps.com), or Kenney, the shop's one point of contact. Commit subjects start with one gitmoji ([GITMOJI.md](https://github.com/drasticstatic/my-template/blob/main/GITMOJI.md)); run `sh scripts/install-hooks.sh` once per clone.
+
+<sub>The front door follows the living [README standard](https://github.com/drasticstatic/my-template/blob/main/README-STANDARD.md). Code MIT ([`LICENSE`](./LICENSE)); words CC BY-SA 4.0 ([`LICENSE-CONTENT`](./LICENSE-CONTENT)); the Taylor'd Wraps name, logo and taglines are the shop's own ([`TRADEMARKS.md`](./TRADEMARKS.md)). Icons: Lucide (ISC). Kept ready by the drasticstatic lab as a gift.</sub>
