@@ -148,3 +148,14 @@ footer p { margin: .3rem 0; }
   .dot, .readout .chip { forced-color-adjust: none; }
   .swatches input:checked + label, .finishes input:checked + label { outline: 2px solid Highlight; }
 }
+
+/* The cookie in the corner (cookie/, my-template patterns/the-cookie): the shop's magenta, drawn like the icons,
+   and its card in the site's own card colours, with the Anton heading. */
+:root {
+  --cookie-dough: var(--tint); --cookie-edge: var(--accent); --cookie-chip: var(--accent); --cookie-line: 1.6;
+  --cookie-plate: color-mix(in srgb, var(--bg) 80%, transparent);
+  --cookie-bg: var(--card); --cookie-ink: var(--ink); --cookie-muted: var(--soft); --cookie-rule: var(--line);
+  --cookie-accent: var(--accent); --cookie-on-accent: var(--on-accent); --cookie-focus: var(--hot);
+  --cookie-font: var(--body); --cookie-radius: 16px; --cookie-backdrop: rgba(59, 10, 36, .45);
+}
+.cookie-title { font-family: var(--heading); font-weight: 400; letter-spacing: .02em; font-size: 1.5rem; }
