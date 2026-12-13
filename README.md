@@ -44,7 +44,7 @@ Everything about a real job (quotes, the store, getting in touch) stays at the s
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
-No sign-in, no forms, no cookies, no analytics, no local storage. The wrap page keeps a chosen look only in the address (`#c=ec4899&f=gloss`), so a link carries it and nothing is sent anywhere. The one outside request is the Anton heading font from Google Fonts. No prices, no quotes, no testimonials and no staff names are written here: those are the shop's to say.
+No sign-in, no forms, no cookies, no analytics, no local storage. The wrap page keeps a chosen look only in the address (`#c=ec4899&f=gloss`), so a link carries it and nothing is sent anywhere. Every file the pages need comes from this address, the Anton heading font included (`assets/fonts/anton/`, under the SIL Open Font License, beside it in `OFL.txt`), so no page asks another website for anything. No prices, no quotes, no testimonials and no staff names are written here: those are the shop's to say.
 
 ## <img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""> Suggest a change
 
