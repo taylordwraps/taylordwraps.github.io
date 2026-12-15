@@ -16,6 +16,31 @@ window.REMEMBERS = {
   /* The shop's reading room and its procedures are served at this same address, each under its own path. */
   beside: [
     {
+      title: "Kept by the record of changes",
+      lead: "The record of changes (the AstroLog) is a separate set of pages at this same address, so what it keeps sits in the same storage. It wears the welcome kit, and keeps these three only once you make a choice there.",
+      items: [
+        {
+          key: "taylordwraps-astrolog",
+          name: "How those pages look",
+          text: "The scheme, motion and contrast you chose there, and that you have seen its welcome.",
+          shown: false,
+        },
+        {
+          key: "taylordwraps-astrolog:visits",
+          name: "The last visit there",
+          text: "When those pages were last opened on this device, so they can show what is new since.",
+          shown: false,
+        },
+        {
+          key: "taylordwraps-astrolog:remember",
+          name: "The answer given there",
+          text: "Kept only if you ask those pages not to remember: the one word “no”.",
+          shown: true,
+        },
+      ],
+      caveat: "This site keeps nothing itself, so there is no button here. The record of changes has a cookie of its own, with its own button.",
+    },
+    {
       title: "Other pages at this address",
       lead: "The shop's reading room and its procedures are served at this same address, each under its own path. They keep nothing on your device either.",
     },
