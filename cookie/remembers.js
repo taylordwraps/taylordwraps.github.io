@@ -24,16 +24,14 @@ window.REMEMBERS = {
   /* Nothing here touches the browser's storage. */
   writers: {},
 
-  /* The one thing a page asks another address for: the Anton heading font. */
-  loadsFrom: [
-    { host: "fonts.googleapis.com", what: "the stylesheet for the Anton heading font" },
-    { host: "fonts.gstatic.com", what: "the Anton font file itself" },
-  ],
+  /* Every file these pages need comes from this address, the Anton heading font included (since 13 December 2026;
+     before then it came from Google Fonts). */
+  loadsFrom: [],
 
   words: {
     label: "What this site remembers",
     title: "What this site remembers",
     none: "This site keeps nothing on your device: nothing in the browser's storage, and no cookies. A wrap you design keeps its look only in the page's address, so a link carries it.",
-    sent: "One thing comes from elsewhere: the Anton heading font, from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser asks Google for it as it would for any page, so Google can see that a page asked. Nothing else is sent: there are no trackers, no forms and no cookies. The cookie in the corner is a drawing.",
+    sent: "Nothing is sent anywhere. Every file these pages need comes from this address, the Anton heading font included: there are no trackers, no forms and no cookies. The cookie in the corner is a drawing.",
   },
 };
