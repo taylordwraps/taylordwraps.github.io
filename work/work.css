@@ -1,0 +1,81 @@
+/* The work page: a wall of jobs and a full-screen viewer, in the site's own colours (site.css). Each drawing is a
+   vehicle in primer with the film laid part-way over it; the film goes on fully under a pointer, under the keyboard
+   and in the viewer. With less motion asked for, every film is simply on. */
+.work-defs { position: absolute; }
+.work-kinds { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.1rem; }
+.work-kinds[hidden] { display: none; }
+.work-kinds button { font: 700 .93rem/1.2 var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: .6rem .95rem; min-height: 44px; cursor: pointer; }
+.work-kinds button:hover { border-color: var(--hot); }
+.work-kinds button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.work-kinds span { font-weight: 400; margin-left: .15rem; }
+
+.work-wall { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.work-job { grid-column: span 2; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.work-job[hidden] { display: none; }
+.work-wall:not(.some) .work-job:nth-child(-n+2) { grid-column: span 3; }
+@media (max-width: 860px) { .work-job, .work-wall:not(.some) .work-job:nth-child(-n+2) { grid-column: span 3; } }
+@media (max-width: 540px) { .work-job, .work-wall:not(.some) .work-job:nth-child(-n+2) { grid-column: 1 / -1; } }
+.work-open { display: block; width: 100%; padding: 0; border: 0; background: var(--stage); cursor: zoom-in; }
+.work-open:focus-visible { outline-offset: -4px; }
+.work-open img { display: block; width: 100%; height: auto; aspect-ratio: 32 / 15; object-fit: cover; }
+.work-title { font-size: 1.3rem; margin: .85rem 16px 0; display: block; }
+.work-label { margin: .2rem 16px .3rem; color: var(--soft); font-size: .93rem; }
+.work-go { margin: auto 16px 0; padding: .55rem 0 .8rem; min-height: 44px; font-weight: 700; font-size: .93rem; align-self: flex-start; }
+.work-kept { border: 1px dashed var(--hot); border-radius: 14px; padding: 14px 18px; margin: 1.4rem 0 .8rem; }
+
+.rig { position: relative; display: block; }
+.rig svg { display: block; width: 100%; height: auto; }
+.rig .laid { position: absolute; inset: 0; clip-path: polygon(0 0, 64% 0, 46% 100%, 0 100%); }
+.rig .ground { fill: var(--ground); }
+.rig .primer { fill: #b9b4bf; }
+.rig .seam { fill: none; stroke: #000; stroke-opacity: .26; stroke-width: 2; }
+.rig .glass { fill: #1b1828; }
+.rig .tyre { fill: #121117; }
+.rig .rim { fill: #a1a1aa; }
+.rig .hatch { fill: #1b1828; }
+.rig .awning { fill: #fce7f3; }
+.rig .hitch { fill: #26242e; }
+.rig .rail { fill: none; stroke: #71717a; stroke-width: 6; stroke-linecap: round; }
+.rig .crop { fill: none; stroke: #8a8494; stroke-width: 2; }
+.work-open:hover .laid, .work-open:focus-visible .laid { clip-path: polygon(0 0, 120% 0, 102% 100%, 0 100%); }
+
+/* the viewer: the browser's own modal dialog, the whole window, dark in both schemes */
+.work-view { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+  background: #0a0a0e; color: #ececf1; overflow: hidden; --stage: #13121a; --ground: #22202c; }
+.work-view::backdrop { background: #0a0a0e; }
+.work-frame { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.work-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 10px 14px; }
+.work-count { margin: 0; font-size: .95rem; color: #c9c9d4; font-variant-numeric: tabular-nums; }
+.work-view button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 48px; min-height: 48px;
+  border-radius: 999px; border: 1px solid #55556a; background: #15151d; color: #fff; font: 700 1rem/1 var(--body); cursor: pointer; }
+.work-view button:hover { border-color: var(--hot); }
+/* A lone job has nothing to step to: the arrows go, their places stay. */
+.work-view button[hidden] { visibility: hidden; }
+.work-view .work-close { padding: 0 1.1rem; }
+.work-stage { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 0 14px; min-height: 0; touch-action: pan-y pinch-zoom; }
+.work-pic { height: 100%; min-height: 0; display: grid; place-items: center; }
+.work-pic .rig { width: min(100%, calc((100dvh - 230px) * 2.133)); }
+.work-pic .rig { background: var(--stage); border-radius: 18px; overflow: hidden; }
+.work-pic figure { margin: 0; height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; }
+.work-pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.work-pic figcaption { padding-top: .4rem; font-size: .88rem; color: #c9c9d4; }
+.work-pic .laid { clip-path: polygon(0 0, 120% 0, 102% 100%, 0 100%); }
+.work-words { padding: 12px 16px 18px; text-align: center; }
+.work-words h2 { display: block; margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.work-words p { margin: .25rem 0 0; color: #c9c9d4; }
+.work-words a { color: #f472b6; font-weight: 700; display: inline-block; padding: .55rem 0; }
+@media (max-width: 640px) {
+  .work-stage { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .work-pic { grid-column: 1 / -1; grid-row: 1; }
+  .work-prev { justify-self: end; } .work-next { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rig .laid { transition: clip-path .6s cubic-bezier(.3, .7, .2, 1); }
+  .work-pic .laid { animation: work-lay .9s cubic-bezier(.3, .7, .2, 1) both; }
+  @keyframes work-lay { from { clip-path: polygon(0 0, 0 0, -18% 100%, 0 100%); } }
+}
+@media (prefers-reduced-motion: reduce) { .rig .laid { clip-path: none; } }
+@media (forced-colors: active) { .rig { forced-color-adjust: none; } .work-kinds button[aria-pressed="true"] { outline: 2px solid Highlight; } }
