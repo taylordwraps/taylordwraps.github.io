@@ -194,3 +194,13 @@ footer p { margin: .3rem 0; }
   --give-accent: var(--accent); --give-focus: var(--hot); --give-radius: 14px; --give-backdrop: rgba(59, 10, 36, .45);
 }
 .give-kept { border-color: var(--hot); }
+
+/* Up and down, and the bar at the foot (nav/, my-template patterns/up-and-down). The printer's stripe under the menu is
+   the line: faint until it is read, and inked from left to right as the page goes by. */
+:root { --foot-bg: color-mix(in srgb, var(--bg) 92%, transparent); --nav-width: 64rem; }
+.foot-bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.foot-links .i { color: var(--hot); }
+.nav-line { height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, #111827 75%);
+  transform: none; clip-path: inset(0 calc(100% - 100% * var(--read, 0)) 0 0); }
+.top:has(.nav-line:not([hidden])) .cmyk { opacity: .3; }
+.nav-button:focus-visible, .cookie-jump:focus-visible { border-radius: 50%; }
