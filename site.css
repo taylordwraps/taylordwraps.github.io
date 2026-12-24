@@ -187,3 +187,10 @@ footer p { margin: .3rem 0; }
   --cookie-font: var(--body); --cookie-radius: 16px; --cookie-backdrop: rgba(59, 10, 36, .45);
 }
 .cookie-title { font-family: var(--heading); font-weight: 400; letter-spacing: .02em; font-size: 1.5rem; }
+
+/* The give page and its window (give/, my-template patterns/give-page-and-window), in the site's own card colours. */
+:root {
+  --give-bg: var(--card); --give-ink: var(--ink); --give-soft: var(--soft); --give-rule: var(--line);
+  --give-accent: var(--accent); --give-focus: var(--hot); --give-radius: 14px; --give-backdrop: rgba(59, 10, 36, .45);
+}
+.give-kept { border-color: var(--hot); }

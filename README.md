@@ -19,7 +19,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** The shop's front door on GitHub, served at [taylordwraps.github.io](https://taylordwraps.github.io/): three pages of plain HTML, CSS and a little JavaScript.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** The shop's front door on GitHub, served at [taylordwraps.github.io](https://taylordwraps.github.io/): four pages of plain HTML, CSS and a little JavaScript.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** The crew (what to read first, how to ask for access) and the shop's customers (a wrap colour to play with).
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Open [the employees' check-in](https://taylordwraps.github.io/employees/), or [try a wrap colour](https://taylordwraps.github.io/wrap/).
 
@@ -32,6 +32,7 @@ Everything about a real job (quotes, the store, getting in touch) stays at the s
 | [`/`](https://taylordwraps.github.io/) | Who the shop is, how to reach it (through taylordwraps.com), and the way to the reading room, the procedures and the welcome deck |
 | [`/employees/`](https://taylordwraps.github.io/employees/) | The check-in: five things to read in order, the procedures with their PDFs, and how to ask for access. No sign-in, no forms |
 | [`/wrap/`](https://taylordwraps.github.io/wrap/) | Try a wrap colour: twelve colours or your own, five finishes (gloss, satin, matte, metallic, colour-shift), on a drawn van. A link keeps the look in the address |
+| [`/give/`](https://taylordwraps.github.io/give/) | How to hire the shop, in the shop's own words, and a place kept for anyone who would simply like to give. It takes no order and no payment |
 | `404.html` | A friendly wrong turn, with the way back |
 
 ## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
@@ -40,6 +41,7 @@ Everything about a real job (quotes, the store, getting in touch) stays at the s
 - **One stylesheet,** [`site.css`](./site.css), with the reading room's colours (magenta `ec4899`, grape `a855f7`, teal `2dd4bf`) and a dark mode that follows the visitor's device.
 - **Icons are [Lucide](https://lucide.dev) (ISC),** written into each page as inline SVG, so nothing is fetched to draw them.
 - **The wrap page** is [`wrap/wrap.js`](./wrap/wrap.js): vanilla JavaScript that recolours one SVG drawing. The colour names are plain words, not any film maker's product names.
+- **The give page** is written from one file, [`give/give.json`](./give/give.json), by [`give/write-give.py`](./give/write-give.py); the link in the foot of every page opens the same words as a window ([`give/give.js`](./give/give.js)). Change a word in `give.json`, run `python3 -I give/write-give.py`, then the same with `--check`. The rule at the top of that file does not bend: only the shop supplies a way to give, and each line names the shop's page it was read on and the day.
 - **Look before you push:** `python3 -m http.server` in this folder, then open `http://localhost:8000/`. Check a phone width, the dark theme, and reduced motion.
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
