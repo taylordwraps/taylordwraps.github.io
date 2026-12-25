@@ -6,19 +6,27 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#be185d">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/anton/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cookie/cookie.css">
 <link rel="stylesheet" href="/nav/nav.css">
 <link rel="stylesheet" href="/nav/bar.css">
 <link rel="stylesheet" href="/give/give.css">
 <link rel="stylesheet" href="/site.css">
-<title>Try a Wrap · Taylor'd Wraps</title>
-<meta name="description" content="Pick a colour and a finish and see it on a van: gloss, satin, matte, metallic or colour-shift. For fun, not a quote; real films and prices are the shop's to show you.">
+<title>Try a wrap color · Taylor'd Wraps</title>
+<meta name="description" content="Pick a color and a finish and see it on a van: gloss, satin, matte, metallic or color-shift. For fun, not a quote; real films and prices are the shop's to show you.">
 <link rel="canonical" href="https://taylordwraps.github.io/wrap/">
-<meta property="og:title" content="Try a wrap colour · Taylor'd Wraps">
-<meta property="og:description" content="Pick a colour and a finish and see it on a van. For fun, not a quote.">
-<meta property="og:url" content="https://taylordwraps.github.io/wrap/">
+<meta property="og:site_name" content="Taylor'd Wraps on GitHub">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://taylordwraps.github.io/wrap/">
+<meta property="og:title" content="Try a wrap color · Taylor'd Wraps">
+<meta property="og:description" content="Pick a color and a finish and see it on a van. For fun, not a quote.">
+<meta property="og:image" content="https://taylordwraps.github.io/assets/share/wrap.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A drawn van in magenta film beside six color swatches. Try a wrap color, for fun.">
+<meta name="twitter:card" content="summary_large_image">
 <script src="/wrap/wrap.js" defer></script>
 </head>
 <body data-page="wrap">
@@ -38,14 +46,14 @@
 </header>
 <main id="main">
   <p class="kicker">For fun</p>
-  <h1>Try a wrap colour</h1>
-  <p class="lede">Pick a colour and a finish and watch the van change. It is a drawing to play with, not a quote: real films, real colours and prices are the shop's to show you, at <a href="https://taylordwraps.com">taylordwraps.com</a>.</p>
+  <h1>Try a wrap color</h1>
+  <p class="lede">Pick a color and a finish and watch the van change. It is a drawing to play with, not a quote: real films, real colors and prices are the shop's to show you, at <a href="https://taylordwraps.com">taylordwraps.com</a>.</p>
 
   <div class="studio">
     <div class="stage">
 <svg class="van" viewBox="0 0 640 300" role="img" aria-labelledby="van-t van-d">
   <title id="van-t">A van, side on</title>
-  <desc id="van-d">A drawing of a cargo van in the chosen wrap colour and finish. A drawing, not any real make or model.</desc>
+  <desc id="van-d">A drawing of a cargo van in the chosen wrap color and finish. A drawing, not any real make or model.</desc>
   <defs>
     <linearGradient id="van-paint" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="hsl(330 81% 78%)"/>
@@ -101,14 +109,14 @@
 
     <div id="studio">
       <fieldset>
-        <legend>Colour</legend>
+        <legend>Color</legend>
         <div class="swatches" id="swatches">
-          <noscript><p class="muted">The colours need JavaScript. Everything else on this site works without it.</p></noscript>
+          <noscript><p class="muted">The colors need JavaScript. Everything else on this site works without it.</p></noscript>
         </div>
         <div class="own">
           <input type="color" id="own" value="#ec4899" aria-describedby="own-hint">
           <label for="own">Or mix your own</label>
-          <span class="muted" id="own-hint">(any colour your screen can show)</span>
+          <span class="muted" id="own-hint">(any color your screen can show)</span>
         </div>
       </fieldset>
 
@@ -122,24 +130,24 @@
         <button class="btn primary" type="button" id="copy"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy a link to this look</button>
       </div>
       <p class="status" id="status" role="status"></p>
-      <p class="muted">The link keeps your colour and finish in the address itself, so you can save it or show it to the shop when you ask about a wrap. Nothing is sent anywhere and nothing is stored.</p>
+      <p class="muted">The link keeps your color and finish in the address itself, so you can save it or show it to the shop when you ask about a wrap. Nothing is sent anywhere and nothing is stored.</p>
     </div>
   </div>
 
   <h2><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>What the finishes mean, roughly</h2>
   <ul class="list">
-    <li><span class="t">Gloss</span><span class="d">Shiny, like fresh paint: sharp reflections and deep colour.</span></li>
+    <li><span class="t">Gloss</span><span class="d">Shiny, like fresh paint: sharp reflections and deep color.</span></li>
     <li><span class="t">Satin</span><span class="d">A soft sheen between gloss and matte.</span></li>
     <li><span class="t">Matte</span><span class="d">Flat, with almost no reflection.</span></li>
     <li><span class="t">Metallic</span><span class="d">Bright and dark bands, the way metal catches light.</span></li>
-    <li><span class="t">Colour-shift</span><span class="d">The colour slides toward another hue as you walk past it.</span></li>
+    <li><span class="t">Color-shift</span><span class="d">The color slides toward another hue as you walk past it.</span></li>
   </ul>
-  <p class="muted">A screen is not a film sample. Colours look different on every screen and in daylight; the shop can show you the real thing.</p>
+  <p class="muted">A screen is not a film sample. Colors look different on every screen and in daylight; the shop can show you the real thing.</p>
 
 <footer>
-  <p><strong>Taylor'd Wraps</strong> · vinyl wraps, fleet graphics, colour changes and brand identity, Warminster, PA · <a href="https://taylordwraps.com">taylordwraps.com</a></p>
+  <p><strong>Taylor'd Wraps</strong> · vinyl wraps, fleet graphics, color changes and brand identity, Warminster, PA · <a href="https://taylordwraps.com">taylordwraps.com</a></p>
   <p><a href="https://github.com/taylordwraps">The shop on GitHub</a> · <a href="https://github.com/taylordwraps/taylordwraps.github.io">this site's source</a> · <a href="https://taylordwraps.github.io/reading-room-public/">reading room</a> · <a href="/give/" data-give-open>work with the shop, or give</a></p>
-  <p>Code MIT, words CC BY-SA 4.0; the Taylor'd Wraps name, logo and marks are the shop's own. Icons: Lucide (ISC). Kept ready by the drasticstatic lab as a gift: no sign-in, no forms, no cookies, nothing recorded.</p>
+  <p>Code MIT, words CC BY-SA 4.0; the Taylor'd Wraps name, logo and marks are the shop's own. Icons: Lucide (ISC). Kept ready by a friend's lab (drasticstatic) as <a href="/#gift">a gift, the shop's to change or take down</a>: no sign-in, no forms, no cookies, nothing recorded.</p>
 </footer>
 </main>
 <nav class="foot-bar" aria-label="Always at hand">
