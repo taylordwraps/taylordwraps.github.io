@@ -33,7 +33,7 @@
   --bg: #fff7fb; --card: #ffffff; --ink: #3b0a24; --soft: #7a3b5c; --line: #f5c2dc;
   --accent: #be185d; --hot: #ec4899; --grape: #a855f7; --teal: #0f766e; --tint: #fce7f3;
   --on-accent: #ffffff; --shadow: 0 1px 2px rgba(59, 10, 36, .06), 0 8px 24px rgba(59, 10, 36, .06);
-  --stage: #fdeef6; --ground: #f3d3e4;
+  --stage: #fdeef6; --ground: #f3d3e4; --key: #111827;
   --heading: Anton, "Arial Black", Impact, "Helvetica Neue", sans-serif;
   --body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -42,14 +42,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0a0a0e; --card: #15151d; --ink: #ececf1; --soft: #a9a9b8; --line: #2c2c3a;
     --accent: #f472b6; --hot: #ec4899; --grape: #c084fc; --teal: #2dd4bf; --tint: #25131d;
-    --on-accent: #1a0510; --shadow: none; --stage: #13121a; --ground: #22202c;
+    --on-accent: #1a0510; --shadow: none; --stage: #13121a; --ground: #22202c; --key: #8a8a9c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0a0a0e; --card: #15151d; --ink: #ececf1; --soft: #a9a9b8; --line: #2c2c3a;
   --accent: #f472b6; --hot: #ec4899; --grape: #c084fc; --teal: #2dd4bf; --tint: #25131d;
-  --on-accent: #1a0510; --shadow: none; --stage: #13121a; --ground: #22202c;
+  --on-accent: #1a0510; --shadow: none; --stage: #13121a; --ground: #22202c; --key: #8a8a9c;
   color-scheme: dark;
 }
 
@@ -81,10 +81,11 @@ a:focus-visible, button:focus-visible, input:focus-visible + label, summary:focu
 .nav a:hover { background: var(--tint); }
 .nav a[aria-current="page"] { background: var(--tint); color: var(--accent); }
 .nav .i { color: var(--hot); }
-.cmyk { height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, #111827 75%); }
+.cmyk { height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, var(--key) 75%); }
 @media (max-width: 700px) {
   .brand span { display: none; }
-  .nav a { padding: .45rem .55rem; }
+  .nav a { padding: .45rem .5rem; }
+  .nav .i { display: none; }
 }
 
 main { max-width: 64rem; margin: 0 auto; padding: 0 16px 56px; }
@@ -200,7 +201,15 @@ footer p { margin: .3rem 0; }
 :root { --foot-bg: color-mix(in srgb, var(--bg) 92%, transparent); --nav-width: 64rem; }
 .foot-bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .foot-links .i { color: var(--hot); }
-.nav-line { height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, #111827 75%);
+.nav-line { height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, var(--key) 75%);
   transform: none; clip-path: inset(0 calc(100% - 100% * var(--read, 0)) 0 0); }
 .top:has(.nav-line:not([hidden])) .cmyk { opacity: .3; }
 .nav-button:focus-visible, .cookie-jump:focus-visible { border-radius: 50%; }
+
+/* The gift, said where the shop looks first. */
+.gift { border: 2px solid var(--hot); border-radius: 18px; background: var(--tint); padding: 18px 20px 14px; margin: 1.8rem 0 0; scroll-margin-top: 5rem; }
+.gift h2 { margin: 0 0 .5rem; }
+.gift p { margin: 0 0 .6rem; max-width: 46rem; }
+.gift ul { margin: 0 0 .8rem; padding-left: 1.2rem; max-width: 46rem; }
+.gift li { margin: .3rem 0; }
+.gift .muted { margin: 0; }
