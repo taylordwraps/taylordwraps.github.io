@@ -1,0 +1,36 @@
+{
+  "_rule": "The rule, first: the words here are the shop's own, each read on the shop's own page on the day named. The pictures are drawings made for this page, and say so. A photograph goes in ONLY when the shop gives it (ROADMAP.md of the shop's record: 'A photograph of the shop's own work comes only from the shop, and only if the shop wants one here'). That a picture is on the shop's website is not the shop giving it to this one. How to add one: the note at the top of write-work.py. After a change: python3 -I work/write-work.py",
+  "owner_pages": ["https://taylordwraps.com"],
+  "title": "The shop's work",
+  "quote": "Real projects. Real personality.",
+  "lead": "The jobs the shop shows on its own portfolio, under the names and kinds it gives them there. The pictures here are drawings made for this page, not the jobs themselves: each one leads to the shop's own page, where the real pictures are.",
+  "read": {"page": "https://taylordwraps.com/pages/portfolio", "name": "the shop's Portfolio page", "day": "24 December 2026"},
+  "kinds": [
+    {"id": "commercial", "name": "Commercial"},
+    {"id": "food-truck", "name": "Food truck"},
+    {"id": "fleet", "name": "Fleet graphics"},
+    {"id": "motorsports", "name": "Motorsports"},
+    {"id": "livery", "name": "Custom livery"},
+    {"id": "color-change", "name": "Color change"},
+    {"id": "marine", "name": "Marine graphics"},
+    {"id": "logo", "name": "Logo design"}
+  ],
+  "jobs": [
+    {"id": "barrio-street-eats", "title": "Barrio Street Eats", "label": "Food truck / Commercial wrap", "kinds": ["food-truck", "commercial"], "shape": "foodtruck", "film": "dots", "at": "#tw-barrio", "photos": []},
+    {"id": "grady-brothers-services", "title": "Grady Brothers Services", "label": "Logo design / Brand identity", "kinds": ["logo"], "shape": "artboard", "film": "grid", "at": "#tw-grady", "photos": []},
+    {"id": "babalouie-bbq", "title": "Babalouie BBQ", "label": "Commercial", "kinds": ["commercial"], "shape": "foodtruck", "film": "strips", "at": "#tw-commercial", "photos": []},
+    {"id": "clc-contractors", "title": "CLC Contractors", "label": "Fleet graphics", "kinds": ["fleet"], "shape": "suv", "film": "bands", "at": "#tw-fleet", "photos": []},
+    {"id": "certapro-painters", "title": "CertaPro Painters", "label": "Commercial graphics", "kinds": ["commercial"], "shape": "suv", "film": "strips", "at": "", "photos": []},
+    {"id": "chick-fil-a-catering-van", "title": "Chick-fil-A catering van", "label": "Commercial / Catering van", "kinds": ["commercial"], "shape": "van", "film": "bands", "at": "", "photos": []},
+    {"id": "heiland-home-services", "title": "Heiland Home Services", "label": "Commercial wrap", "kinds": ["commercial"], "shape": "van", "film": "strips", "at": "#tw-heiland", "photos": []},
+    {"id": "sullivans-scrap-metals", "title": "Sullivan's Scrap Metals", "label": "Commercial / Heavy trucks", "kinds": ["commercial"], "shape": "bigrig", "film": "chevrons", "at": "", "photos": []},
+    {"id": "bonehead-performance", "title": "Bonehead Performance", "label": "Commercial graphics", "kinds": ["commercial"], "shape": "van", "film": "dots", "at": "", "photos": []},
+    {"id": "the-wild-one", "title": "The Wild One", "label": "Marine graphics", "kinds": ["marine"], "shape": "boat", "film": "waves", "at": "#tw-marine", "photos": []},
+    {"id": "satin-black-f350", "title": "Satin-black F350", "label": "Color change", "kinds": ["color-change"], "shape": "pickup", "film": "plain", "at": "#tw-custom", "photos": []},
+    {"id": "the-charger-got-taylord", "title": "The Charger got Taylor'd.", "label": "797 Performance / Custom livery", "kinds": ["livery"], "shape": "coupe", "film": "bands", "at": "#tw-charger", "photos": []},
+    {"id": "prussian-motors-bmw", "title": "Prussian Motors BMW", "label": "Motorsports / Vehicle branding", "kinds": ["motorsports"], "shape": "coupe", "film": "chevrons", "at": "", "photos": []},
+    {"id": "ricky-hofmanns-240sx", "title": "Ricky Hofmann's 240SX", "label": "Motorsports", "kinds": ["motorsports"], "shape": "coupe", "film": "strips", "at": "", "photos": []}
+  ],
+  "kept": "Photographs of the shop's work belong to the shop, and stay on the shop's own page. If the shop ever wants one here, there is a place for it on every card.",
+  "foot": "Names, words and jobs are the shop's and its customers' own. This page takes no order: a job starts at the shop's own site."
+}
