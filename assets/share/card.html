@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>The share pictures are taken from this page</title>
+<!-- Serve this folder's site, open /assets/share/card.html?card=home (or work, or wrap) in a window of exactly 1200 by
+     630, and save the picture as /assets/share/<card>.jpg. The drawings are the site's own, read from its pages. -->
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/work.css">
+<style>
+  :root { color-scheme: dark; }
+  body { width: 1200px; height: 630px; overflow: hidden; padding: 0; background: #0a0a0e; color: #fff; --stage: #0a0a0e; --ground: #22202c; }
+  .ink { height: 14px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, #f4f4f8 75%); }
+  .words { position: absolute; left: 64px; top: 66px; width: 1080px; }
+  .k { margin: 0; font: 700 25px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #f472b6; }
+  h1 { margin: 12px 0 0; font-size: 96px; }
+  .d { margin: 14px 0 0; font: 400 32px/1.35 var(--body); color: #d6d6e0; max-width: 1000px; }
+  .art { position: absolute; }
+  .home .art, .wrap .art { left: 330px; top: 318px; width: 640px; }
+  .work .art { left: 48px; right: 48px; top: 372px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .work .laid { clip-path: polygon(0 0, 64% 0, 46% 100%, 0 100%); }
+  .chips { position: absolute; left: 64px; top: 402px; display: grid; grid-template-columns: repeat(2, 84px); gap: 18px; }
+  .wrap .art { left: 470px; }
+  .chips i { height: 58px; border-radius: 14px; }
+</style>
+</head>
+<body>
+<div class="ink"></div>
+<div class="words"><p class="k"></p><h1></h1><p class="d"></p></div>
+<div class="art"></div>
+<script>
+(async function () {
+  var card = new URLSearchParams(location.search).get("card") || "home";
+  var say = {
+    home: ["On GitHub", "Taylor'd Wraps", "A home for the shop, built by a friend as a gift. The shop itself: taylordwraps.com"],
+    work: ["Taylor'd Wraps on GitHub", "The shop's work", "The jobs on the shop's own portfolio, kind by kind"],
+    wrap: ["Taylor'd Wraps on GitHub", "Try a wrap color", "Pick a color and a finish and see it on a van. For fun, not a quote."]
+  }[card];
+  document.body.className = card;
+  document.querySelector(".k").textContent = say[0];
+  document.querySelector("h1").textContent = say[1];
+  document.querySelector(".d").textContent = say[2];
+  var page = new DOMParser().parseFromString(await (await fetch(card === "work" ? "/work/index.html" : "/index.html")).text(), "text/html");
+  var art = document.querySelector(".art");
+  if (card === "work") {
+    art.before(document.importNode(page.querySelector(".work-defs"), true));
+    ["barrio-street-eats", "sullivans-scrap-metals", "the-wild-one"].forEach(function (id) { art.append(document.importNode(page.getElementById(id).querySelector(".rig"), true)); });
+  } else art.append(document.importNode(page.querySelector(".hero-art svg"), true));
+  if (card === "wrap") {
+    var chips = document.createElement("div"); chips.className = "chips";
+    ["#ec4899", "#a855f7", "#2dd4bf", "#facc15", "#06b6d4", "#f4f4f8"].forEach(function (c) { var i = document.createElement("i"); i.style.background = c; chips.append(i); });
+    document.body.append(chips);
+  }
+})();
+</script>
+</body>
+</html>

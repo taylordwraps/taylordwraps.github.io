@@ -1,9 +1,24 @@
 {
-  "_rule": "The rule, first: the words here are the shop's own, each read on the shop's own page on the day named. The pictures are drawings made for this page, and say so. A photograph goes in ONLY when the shop gives it (ROADMAP.md of the shop's record: 'A photograph of the shop's own work comes only from the shop, and only if the shop wants one here'). That a picture is on the shop's website is not the shop giving it to this one. How to add one: the note at the top of write-work.py. After a change: python3 -I work/write-work.py",
+  "_rule": "THE LIGHT SWITCH is the next line. false: every picture is a drawing made for this page, and says so. true: the shop's own photographs. It is the shop's switch: it goes on only when the shop says yes, written down in 'yes' first. That a picture is on the shop's website is not the shop giving it to this one, and nothing of the shop's is copied here while it is off. How: the note at the top of write-work.py. The words are the shop's own, each read on the shop's page on the day named. One car is named by its model, because its owner is a person and not a business. After any change: python3 -I work/write-work.py",
+  "photographs": false,
+  "yes": {"who": "", "how": "", "day": ""},
   "owner_pages": ["https://taylordwraps.com"],
   "title": "The shop's work",
   "quote": "Real projects. Real personality.",
-  "lead": "The jobs the shop shows on its own portfolio, under the names and kinds it gives them there. The pictures here are drawings made for this page, not the jobs themselves: each one leads to the shop's own page, where the real pictures are.",
+  "words": {
+    "off": {
+      "lead": "The jobs the shop shows on its own portfolio, in the kinds it gives them there. The pictures here are drawings made for this page, not the jobs themselves: each one leads to the shop's own page, where the real pictures are.",
+          "kept": "Photographs of the shop's work belong to the shop, and stay on the shop's own page. If the shop ever wants them here, one switch puts them on this wall, and the same switch takes them off.",
+      "card": "The jobs on the shop's own portfolio, as a wall of drawings to open full screen. Each leads to the shop's photographs.",
+      "description": "The jobs Taylor'd Wraps shows on its own portfolio, by the shop's own kinds, as a wall of drawings. Each leads to the shop's photographs."
+    },
+    "on": {
+      "lead": "The jobs the shop shows on its own portfolio, in the kinds it gives them there, in the shop's own photographs. Where a job has no photograph here, a drawing stands in its place.",
+          "kept": "The photographs are the shop's, or their photographers' where one is named, and are here with the shop's word. No license on this site covers them: please don't reuse them.",
+      "card": "The jobs on the shop's own portfolio, in the shop's own photographs, to open full screen.",
+      "description": "The jobs Taylor'd Wraps shows on its own portfolio, by the shop's own kinds, in the shop's own photographs."
+    }
+  },
   "read": {"page": "https://taylordwraps.com/pages/portfolio", "name": "the shop's Portfolio page", "day": "24 December 2026"},
   "kinds": [
     {"id": "commercial", "name": "Commercial"},
@@ -29,8 +44,7 @@
     {"id": "satin-black-f350", "title": "Satin-black F350", "label": "Color change", "kinds": ["color-change"], "shape": "pickup", "film": "plain", "at": "#tw-custom", "photos": []},
     {"id": "the-charger-got-taylord", "title": "The Charger got Taylor'd.", "label": "797 Performance / Custom livery", "kinds": ["livery"], "shape": "coupe", "film": "bands", "at": "#tw-charger", "photos": []},
     {"id": "prussian-motors-bmw", "title": "Prussian Motors BMW", "label": "Motorsports / Vehicle branding", "kinds": ["motorsports"], "shape": "coupe", "film": "chevrons", "at": "", "photos": []},
-    {"id": "ricky-hofmanns-240sx", "title": "Ricky Hofmann's 240SX", "label": "Motorsports", "kinds": ["motorsports"], "shape": "coupe", "film": "strips", "at": "", "photos": []}
+    {"id": "nissan-240sx", "title": "Nissan 240SX", "label": "Motorsports", "kinds": ["motorsports"], "shape": "coupe", "film": "strips", "at": "", "photos": []}
   ],
-  "kept": "Photographs of the shop's work belong to the shop, and stay on the shop's own page. If the shop ever wants one here, there is a place for it on every card.",
   "foot": "Names, words and jobs are the shop's and its customers' own. This page takes no order: a job starts at the shop's own site."
 }

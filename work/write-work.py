@@ -7,17 +7,29 @@
 The words are in work.json, beside this script; the page is index.html, beside it too. Everything between the two
 marks is written here.
 
-A job with no photograph shows a drawing, made here from plain shapes: no maker's vehicle, no customer's design.
-To show a photograph the shop has GIVEN, put the file in work/photos/ and add to that job's "photos":
+THE LIGHT SWITCH is one value in work.json: "photographs". It is false until the shop says yes.
+
+    false   every card shows a drawing, made here from plain shapes: no maker's vehicle, no customer's design.
+    true    a job that has photographs shows them; a job that has none keeps its drawing.
+
+To turn it on, the shop's yes is written down first, in "yes": who said it, how, and the day. Then each picture goes in
+work/photos/, gets a line in work/PROVENANCE.md, and an entry in its job's "photos":
 
     {"file": "photos/name.jpg", "thumb": "photos/name-small.jpg", "width": 1600, "height": 1200,
      "alt": "what the picture shows, said plainly", "credit": "Photo: who took it",
-     "given_by": "who at the shop gave it, and how it reached us", "day": "1 January 2027", "sha256": "..."}
+     "page": "https://taylordwraps.com/pages/portfolio", "day": "1 January 2027", "sha256": "..."}
 
-"thumb" and "credit" may be left out. A job may hold several; the card shows the first, the viewer shows them all.
+"thumb" and "credit" may be left out. "page" is where the shop publishes the picture, or "sent by the shop"; "day" is
+when it was read there or sent. A job may hold several; the card shows the first, the viewer shows them all.
+
+To turn it off again, set the value back to false and run this: every card is a drawing again. The files are then still
+in the repository, and the script says so, until they are taken out too.
 
 It refuses:
-  - a photograph without "given_by" and "day", or whose file is missing, over 700 KB, or not the file the sha256 names;
+  - any photograph at all, even an unused file, before the shop's yes is written down;
+  - the switch on with no yes, or with no photograph;
+  - a photograph without its page and day, or its line in PROVENANCE.md, or whose file is missing, over 700 KB, or not
+    the file the sha256 names;
   - a photograph at another address: nothing here is fetched from anywhere else;
   - a kind the shop's own label for the job does not say;
   - words read on a page that is not the shop's, or with no day.
@@ -34,6 +46,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 START = "<!-- work:start (written from work.json by write-work.py) -->"
 END = "<!-- work:end -->"
+CARD, CARD_END = "<!-- work-card (written from work/work.json by write-work.py) -->", "<!-- /work-card -->"
 DAY = re.compile(r"^\d{1,2} [A-Z][a-z]+ \d{4}$")
 problems = []
 esc = lambda s: html.escape(s, quote=False)
@@ -98,9 +111,32 @@ def drawing(job):
             f'<svg class="laid" {tag}><path d="{s["b"]}" fill="url(#film)"/>{cut}<path d="{s["b"]}" fill="url(#gloss)"/>{over}</svg></span>')
 
 
+PROVENANCE = (HERE / "PROVENANCE.md").read_text(encoding="utf-8")
+
+
+def check_switch(d):
+    """The switch, the shop's yes, and what is in the folder must agree."""
+    on, yes = d["photographs"], d["yes"]
+    said = bool(yes.get("who") and yes.get("how") and DAY.match(yes.get("day", "")))
+    files = [f.name for f in (HERE / "photos").glob("*")] if (HERE / "photos").is_dir() else []
+    listed = sum(len(j["photos"]) for j in d["jobs"])
+    if on is not True and on is not False:
+        problems.append('photographs: the switch is true or false, nothing else.')
+    if (files or listed) and not said:
+        problems.append("photographs: a picture of the shop's is here, and the shop's yes is not written down (yes: who, how, day).")
+    if on and not said:
+        problems.append("photographs: the switch is on, and the shop's yes is not written down (yes: who, how, day).")
+    if on and not listed:
+        problems.append("photographs: the switch is on, and no job has a photograph.")
+    if files and not on:
+        print(f"write-work: NOTE. The switch is off, and {len(files)} files are still in work/photos/. Anyone can still open them there.")
+
+
 def check_photo(p, where):
-    if not p.get("given_by") or not DAY.match(p.get("day", "")):
-        problems.append(f"{where}: does not say who at the shop gave it and on which day (given_by, day). A picture on the shop's website has not been given to this one.")
+    if not p.get("page") or not DAY.match(p.get("day", "")):
+        problems.append(f"{where}: does not say where the shop publishes it, or that the shop sent it, and the day (page, day).")
+    if p.get("file") and p["file"] not in PROVENANCE:
+        problems.append(f"{where}: {p['file']} has no line in work/PROVENANCE.md.")
     for key in ("file", "alt", "width", "height", "sha256"):
         if not p.get(key):
             problems.append(f"{where}: {key} is missing.")
@@ -126,6 +162,9 @@ def photo(p, small):
 
 
 def words(d):
+    check_switch(d)
+    on = d["photographs"] is True
+    say = d["words"]["on" if on else "off"]
     owned = [urlsplit(p).netloc for p in d["owner_pages"]]
     r = d["read"]
     if urlsplit(r["page"]).netloc not in owned or not DAY.match(r["day"]):
@@ -141,7 +180,7 @@ def words(d):
     out = [START, DEFS,
            f'  <p class="kicker">“{esc(d["quote"])}”</p>',
            f'  <h1>{esc(d["title"])}</h1>',
-           f'  <p class="lede">{esc(d["lead"])}</p>',
+           f'  <p class="lede">{esc(say["lead"])}</p>',
            '  <div class="work-kinds" role="group" aria-label="Kinds of work" hidden>',
            f'    <button type="button" data-kind="" aria-pressed="true">Everything <span>{n}</span></button>']
     for k, name in kinds.items():
@@ -156,8 +195,8 @@ def words(d):
         for k in j["kinds"]:
             if kinds.get(k, "?").lower() not in j["label"].lower():
                 problems.append(f'{where}: the shop\'s label ("{j["label"]}") does not say {k}.')
-        photos = j["photos"]
-        for i, p in enumerate(photos):
+        photos = j["photos"] if on else []
+        for i, p in enumerate(j["photos"]):
             check_photo(p, f"{where}, photograph {i + 1}")
         picture = photo(photos[0], True) if photos else drawing(j)
         out.append(f'    <li class="work-job" id="{att(j["id"])}" data-kinds="{att(" ".join(j["kinds"]))}">')
@@ -166,11 +205,11 @@ def words(d):
         out.append(f'      <p class="work-label">{esc(j["label"])}</p>')
         out.append(f'      <a class="work-go" href="{att(r["page"] + j["at"])}">See it on the shop\'s page<span class="sr">: {esc(j["title"])}</span></a>')
         if photos:
-            figs = "".join(f'<figure>{photo(p, False)}<figcaption>{esc(p.get("credit") or "Photograph: given by the shop")}</figcaption></figure>' for p in photos)
+            figs = "".join(f'<figure>{photo(p, False)}<figcaption>{esc(p.get("credit") or "Photograph: Taylor'd Wraps")}</figcaption></figure>' for p in photos)
             out.append(f"      <template>{figs}</template>")
         out.append("    </li>")
     out += ["  </ul>",
-            f'  <p class="work-kept">{esc(d["kept"])}</p>',
+            f'  <p class="work-kept">{esc(say["kept"])}</p>',
             f'  <p class="muted">Names and kinds read on <a href="{att(r["page"])}">{esc(r["name"])}</a>, {esc(r["day"])}. {esc(d["foot"])}</p>',
             "  " + END]
     return "\n".join(out)
@@ -182,15 +221,25 @@ def main():
     old = page.read_text(encoding="utf-8")
     if old.count(START) != 1 or old.count(END) != 1:
         sys.exit("write-work: index.html does not hold the two marks, once each.")
+    say = data["words"]["on" if data["photographs"] is True else "off"]
     new = old[: old.index(START)] + words(data) + old[old.index(END) + len(END):]
-    if "--check" in sys.argv and new != old:
-        problems.append("index.html is out of step with work.json. Run: python3 -I work/write-work.py")
+    new, n = re.subn(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', lambda m: m.group(1) + att(say["description"]).replace("&#x27;", "'"), new)
+    if n != 2:
+        problems.append("index.html does not hold its two descriptions.")
+    front = HERE.parent / "index.html"
+    old_front = front.read_text(encoding="utf-8")
+    if old_front.count(CARD) != 1 or old_front.count(CARD_END) != 1:
+        sys.exit("write-work: the home page does not hold the two card marks, once each.")
+    new_front = old_front[: old_front.index(CARD)] + CARD + f'<p>{esc(say["card"])}</p>' + old_front[old_front.index(CARD_END):]
+    if "--check" in sys.argv and (new != old or new_front != old_front):
+        problems.append("work/index.html or the home page's card is out of step with work.json. Run: python3 -I work/write-work.py")
     if problems:
         sys.exit("write-work: nothing was written.\n  - " + "\n  - ".join(problems))
     if "--check" not in sys.argv:
         page.write_text(new, encoding="utf-8")
-    shown = sum(len(j["photos"]) for j in data["jobs"])
-    print(f"write-work: ok. {len(data['jobs'])} jobs, {len(data['kinds'])} kinds, {shown} photographs given by the shop.")
+        front.write_text(new_front, encoding="utf-8")
+    shown = sum(len(j["photos"]) for j in data["jobs"]) if data["photographs"] else 0
+    print(f"write-work: ok. {len(data['jobs'])} jobs, {len(data['kinds'])} kinds. The switch is {'ON' if data['photographs'] else 'off'}: {shown} photographs shown.")
 
 
 main()
