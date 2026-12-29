@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/License-MIT_%2B_CC_BY--SA-9d174d?style=flat-square)](./LICENSE)
 [![Live](https://img.shields.io/badge/Live-taylordwraps.github.io-a855f7?style=flat-square)](https://taylordwraps.github.io/)
 [![The shop](https://img.shields.io/badge/The_shop-taylordwraps.com-be185d?style=flat-square)](https://taylordwraps.com)
-![A gift](https://img.shields.io/badge/A_gift-the_shop's_to_change_or_take_down-64748b?style=flat-square)
+![An unofficial gift](https://img.shields.io/badge/Unofficial_gift-the_shop's_to_change_or_take_down-64748b?style=flat-square)
 
 <img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** Taylor'd Wraps › `taylordwraps.github.io` · public · `main` is the working branch
 
