@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/License-MIT_%2B_CC_BY--SA-9d174d?style=flat-square)](./LICENSE)
 [![Live](https://img.shields.io/badge/Live-taylordwraps.github.io-a855f7?style=flat-square)](https://taylordwraps.github.io/)
 [![The shop](https://img.shields.io/badge/The_shop-taylordwraps.com-be185d?style=flat-square)](https://taylordwraps.com)
-![A gift](https://img.shields.io/badge/A_gift-the_shop's_to_change_or_take_down-64748b?style=flat-square)
+![An unofficial gift](https://img.shields.io/badge/Unofficial_gift-the_shop's_to_change_or_take_down-64748b?style=flat-square)
 
 <img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** Taylor'd Wraps › `taylordwraps.github.io` · public · `main` is the working branch
 
@@ -23,7 +23,7 @@
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** The crew (what to read first, how to ask for access) and the shop's customers (a wrap color to play with).
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Open [the employees' check-in](https://taylordwraps.github.io/employees/), or [try a wrap color](https://taylordwraps.github.io/wrap/).
 
-**It is a gift.** Christopher W, a friend, set it up for the shop, with AI helpers. Everything in it is the shop's to change or take
+**It is an unofficial gift.** It is still finding its fit with what the shop is doing, and becomes the shop's only if the shop takes the keys. Christopher W, a friend, set it up for the shop, with AI helpers. Everything in it is the shop's to change or take
 down: one message to Kenney, or a reply to Christopher, is enough.
 
 Everything about a real job (quotes, the store, getting in touch) stays at the shop's own site, [taylordwraps.com](https://taylordwraps.com).
